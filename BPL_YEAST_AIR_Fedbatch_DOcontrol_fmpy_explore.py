@@ -6,6 +6,7 @@
 # 2026-09-18 - Brought numpy back here since used in several notebooks
 # 2026-09-22 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-17 - Added clean-up section at the end
+# 2026-12-09 - Modified describe_parts() by eliminating the parametr model_list_minimum
 # ------------------------------------------------------------------------------------------------------------------
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -219,77 +220,8 @@ def describe(name, decimals=3):
     if name == "culture":
         print("Saccharomyces cerevisae - default parameters for strain H1022")
 
-    elif name in ["broth", "liquidphase", "liquid-phase", "media"]:
-        X = model_get("liquidphase.X")
-        X_description = model_get_variable_description("liquidphase.X")
-        X_mw = model_get("liquidphase.mw[1]")
-
-        G = model_get("liquidphase.G")
-        G_description = model_get_variable_description("liquidphase.G")
-        G_mw = model_get("liquidphase.mw[2]")
-
-        E = model_get("liquidphase.E")
-        E_description = model_get_variable_description("liquidphase.E")
-        E_mw = model_get("liquidphase.mw[3]")
-
-        Diss_O2 = model_get("liquidphase.O2")
-        Diss_O2_description = model_get_variable_description("liquidphase.O2")
-        O2_mw = model_get("liquidphase.mw[4]")
-
-        Diss_CO2 = model_get("liquidphase.CO2")
-        Diss_CO2_description = model_get_variable_description("liquidphase.CO2")
-        CO2_mw = model_get("liquidphase.mw[5]")
-
-        print("Reactor broth substances included in the model")
-        print()
-        print(X_description, "  index       = ", X, "- molecular weight = ", X_mw, "Da")
-        print(G_description, "index       = ", G, "- molecular weight = ", G_mw, "Da")
-        print(E_description, "index       = ", E, "- molecular weight = ", E_mw, "Da")
-        print(
-            Diss_O2_description,
-            "index  = ",
-            Diss_O2,
-            "- molecular weight = ",
-            O2_mw,
-            "Da",
-        )
-        print(
-            Diss_CO2_description,
-            "index = ",
-            Diss_CO2,
-            "- molecular weight = ",
-            CO2_mw,
-            "Da",
-        )
-
-    elif name in ["gasphase", "gas-phase"]:
-        N2 = model_get("gasphase.N2")
-        N2_description = model_get_variable_description("gasphase.N2")
-        N2_mw = model_get("gasphase.mw[1]")
-
-        O2 = model_get("gasphase.O2")
-        O2_description = model_get_variable_description("gasphase.O2")
-        O2_mw = model_get("gasphase.mw[2]")
-
-        CO2 = model_get("gasphase.CO2")
-        CO2_description = model_get_variable_description("gasphase.CO2")
-        CO2_mw = model_get("gasphase.mw[3]")
-
-        E = model_get("gasphase.E")
-        E_description = model_get_variable_description("gasphase.E")
-        E_mw = model_get("gasphase.mw[4]")
-
-        print("Reactor gasphase substances included in the model")
-        print()
-        print(N2_description, "index  = ", N2, "- molecular weight = ", N2_mw, "Da")
-        print(O2_description, "index      = ", O2, "- molecular weight = ", O2_mw, "Da")
-        print(
-            CO2_description, "index     = ", CO2, "- molecular weight = ", CO2_mw, "Da"
-        )
-        print(E_description, "index = ", E, "- molecular weight = ", E_mw, "Da")
-
     elif name in ["parts"]:
-        describe_parts(component_list_minimum)
+        describe_parts()
 
     elif name in ["MSL"]:
         describe_MSL()
@@ -310,8 +242,8 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck, keyVariables
-del model_description, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines
